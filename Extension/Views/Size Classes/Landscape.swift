@@ -20,6 +20,8 @@ extension ShareView {
                 }
             }
             if !isPhotoSaveSuccessful {
+                Divider()
+                    .ignoresSafeArea(.all, edges: .vertical)
                 ZStack(alignment: .center) {
                     if isPhotoSaving {
                         savingProgressView()
@@ -38,8 +40,6 @@ extension ShareView {
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                Divider()
-                    .ignoresSafeArea(.all, edges: .vertical)
             }
         }
     }
