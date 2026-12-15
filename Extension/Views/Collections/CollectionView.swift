@@ -287,8 +287,14 @@ struct CollectionView: View {
         Button {
             isSelectionPopoverPresented = true
         } label: {
+            #if os(iOS)
+            if #available(iOS 27.1, *) {
+                SelectionSummaryLabel(count: selectedCollections.count)
+            } else {
+                Text("Shared.AlbumsSelected.\(selectedCollections.count)")
+            }
+            #else
             Text("Shared.AlbumsSelected.\(selectedCollections.count)")
-            #if os(macOS)
                 .frame(height: 32.0)
                 .padding(.horizontal, 8.0)
                 .contentShape(.rect)
@@ -299,6 +305,7 @@ struct CollectionView: View {
         .frame(height: 32.0)
         .glassEffect(.regular.interactive(), in: .capsule)
         #endif
+        .accessibilityLabel(Text("Shared.AlbumsSelected.\(selectedCollections.count)"))
         .disabled(selectedCollections.isEmpty)
         .popover(isPresented: $isSelectionPopoverPresented) {
             SelectedAlbumsView(selection: $selectedCollections)
@@ -306,3 +313,21 @@ struct CollectionView: View {
         }
     }
 }
+
+#if os(iOS)
+@available(iOS 27.1, *)
+private struct SelectionSummaryLabel: View {
+    @Environment(\.toolbarVerticalEdge) var toolbarVerticalEdge
+    var count: Int
+
+    var body: some View {
+        if toolbarVerticalEdge != nil {
+            Text("\(count)")
+                .monospacedDigit()
+                .fontWeight(.semibold)
+        } else {
+            Text("Shared.AlbumsSelected.\(count)")
+        }
+    }
+}
+#endif
