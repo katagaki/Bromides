@@ -15,117 +15,115 @@ struct MacOnboardingView: View {
 
     var body: some View {
         TabView {
-            Tab("EnableExtension.Title", systemImage: "info.circle") {
-                List {
-                    Section {
-                        VStack(alignment: .center, spacing: 10.0) {
-                            Text("EnableExtension.1")
-                                .multilineTextAlignment(.center)
-                            Image(systemName: "arrow.down")
-                                .font(.title2)
-                            Text("EnableExtension.2")
-                                .multilineTextAlignment(.center)
-                            Image(systemName: "arrow.down")
-                                .font(.title2)
-                            Text("EnableExtension.3")
-                                .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .listRowBackground(Color.clear)
+            Tab("EnableExtension.Title", systemImage: "puzzlepiece.extension") {
+                VStack(spacing: 16.0) {
+                    VStack(alignment: .center, spacing: 10.0) {
+                        Text("EnableExtension.1")
+                            .multilineTextAlignment(.center)
+                        Image(systemName: "arrow.down")
+                            .font(.title2)
+                        Text("EnableExtension.2")
+                            .multilineTextAlignment(.center)
+                        Image(systemName: "arrow.down")
+                            .font(.title2)
+                        Text("EnableExtension.3")
+                            .multilineTextAlignment(.center)
                     }
-                    Section {
-                        Link(destination: URL(
-                            string:
-                                "x-apple.systempreferences:com.apple.LoginItems-Settings.extension?ExtensionItems"
-                        )!) {
-                            Text("EnableExtension.OpenSystemSettings")
-                                .padding(.horizontal, 16.0)
-                                .padding(.vertical, 8.0)
-                                .frame(maxWidth: .infinity)
-                                .bold()
-                        }
+                    .frame(maxWidth: .infinity)
+                    Link(destination: URL(
+                        string:
+                            "x-apple.systempreferences:com.apple.LoginItems-Settings.extension?ExtensionItems"
+                    )!) {
+                        Text("EnableExtension.OpenSystemSettings")
                     }
+                    .buttonStyle(.borderedProminent)
                 }
+                .padding(24.0)
+                .frame(width: 480.0)
             }
             Tab("Onboarding.Title", systemImage: "questionmark.circle") {
-                List {
-                    Section {
-                        VStack(alignment: .center, spacing: 10.0) {
-                            Text("Onboarding.1.\(Image(systemName: "square.and.arrow.up"))")
-                                .multilineTextAlignment(.center)
-                            Image(systemName: "arrow.down")
-                                .font(.title2)
-                            Image(.onboardingIcon)
-                                .resizable()
-                                .frame(width: 64.0, height: 64.0)
-                                .clipShape(.rect(cornerRadius: 14.0))
-                                .shadow(radius: 2.0, y: 2.0)
-                            Text("Onboarding.2")
-                                .multilineTextAlignment(.center)
-                            Image(systemName: "arrow.down")
-                                .font(.title2)
-                            Text("Onboarding.3")
-                                .multilineTextAlignment(.center)
-                        }
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .listRowBackground(Color.clear)
+                VStack(spacing: 16.0) {
+                    VStack(alignment: .center, spacing: 10.0) {
+                        Text("Onboarding.1.\(Image(systemName: "square.and.arrow.up"))")
+                            .multilineTextAlignment(.center)
+                        Image(systemName: "arrow.down")
+                            .font(.title2)
+                        Image(.onboardingIcon)
+                            .resizable()
+                            .frame(width: 64.0, height: 64.0)
+                            .clipShape(.rect(cornerRadius: 14.0))
+                            .shadow(radius: 2.0, y: 2.0)
+                        Text("Onboarding.2")
+                            .multilineTextAlignment(.center)
+                        Image(systemName: "arrow.down")
+                            .font(.title2)
+                        Text("Onboarding.3")
+                            .multilineTextAlignment(.center)
                     }
-                    Section {
-                        ShareLink(
-                            item: Image(xpImage: XPImage(resource: .sample)),
-                            preview: SharePreview(
-                                "Shared.SamplePhoto",
-                                image: Image(xpImage: XPImage(resource: .sample))
-                            )
-                        ) {
-                            Label("Onboarding.Share", systemImage: "square.and.arrow.up")
-                                .padding(.horizontal, 16.0)
-                                .padding(.vertical, 8.0)
-                                .frame(maxWidth: .infinity)
-                                .bold()
-                        }
-                        .padding(2.0)
+                    .frame(maxWidth: .infinity)
+                    ShareLink(
+                        item: Image(xpImage: XPImage(resource: .sample)),
+                        preview: SharePreview(
+                            "Shared.SamplePhoto",
+                            image: Image(xpImage: XPImage(resource: .sample))
+                        )
+                    ) {
+                        Label("Onboarding.Share", systemImage: "square.and.arrow.up")
                     }
+                    .buttonStyle(.borderedProminent)
                 }
+                .padding(24.0)
+                .frame(width: 480.0)
             }
             Tab("Settings.Title", systemImage: "gear") {
                 Form {
-                    Section("Settings.Appearance") {
-                        Picker(selection: $displayMode) {
-                            Text("Settings.DisplayMode.Grid")
-                                .tag(DisplayMode.grid)
-                            Text("Settings.DisplayMode.List")
-                                .tag(DisplayMode.list)
-                            Text("Settings.DisplayMode.Panels")
-                                .tag(DisplayMode.panels)
-                        } label: {
-                            Text("Settings.DisplayMode")
-                        }
-                        Toggle("Settings.EnableSaveAnimation", isOn: $showSaveAnimation)
+                    Picker("Settings.DisplayMode", selection: $displayMode) {
+                        Text("Settings.DisplayMode.Grid")
+                            .tag(DisplayMode.grid)
+                        Text("Settings.DisplayMode.List")
+                            .tag(DisplayMode.list)
+                        Text("Settings.DisplayMode.Panels")
+                            .tag(DisplayMode.panels)
                     }
-                    Section("Settings.Behaviors") {
-                        Toggle("Settings.SaveRecents", isOn: $saveRecentAlbums)
-                        Toggle("Settings.AutoOpenKeyboard", isOn: $autoOpenKeyboard)
-                    }
-                    Section("Settings.Search") {
-                        Toggle("Settings.AutoSelectFirstSearchResult", isOn: $autoSelectFirstSearchResult)
-                        Picker(selection: $searchScope) {
-                            Text("Settings.SearchIn.CurrentFolder")
-                                .tag(SearchScope.currentFolder)
-                            Text("Settings.SearchIn.Everywhere")
-                                .tag(SearchScope.everywhere)
-                        } label: {
-                            Text("Settings.SearchIn")
+                    .fixedSize()
+                    Toggle("Settings.EnableSaveAnimation", isOn: $showSaveAnimation)
+
+                    Divider()
+                        .padding(.vertical, 4.0)
+
+                    LabeledContent("Settings.Behaviors") {
+                        VStack(alignment: .leading, spacing: 6.0) {
+                            Toggle("Settings.SaveRecents", isOn: $saveRecentAlbums)
+                            Toggle("Settings.AutoOpenKeyboard", isOn: $autoOpenKeyboard)
                         }
                     }
-                    Section("Settings.Selection") {
-                        Toggle("Settings.MultipleAlbumSelection", isOn: $multipleAlbumSelection)
-                        Toggle("Settings.NoAlbumSelection", isOn: $noAlbumSelection)
+
+                    Divider()
+                        .padding(.vertical, 4.0)
+
+                    Picker("Settings.SearchIn", selection: $searchScope) {
+                        Text("Settings.SearchIn.CurrentFolder")
+                            .tag(SearchScope.currentFolder)
+                        Text("Settings.SearchIn.Everywhere")
+                            .tag(SearchScope.everywhere)
+                    }
+                    .fixedSize()
+                    Toggle("Settings.AutoSelectFirstSearchResult", isOn: $autoSelectFirstSearchResult)
+
+                    Divider()
+                        .padding(.vertical, 4.0)
+
+                    LabeledContent("Settings.Selection") {
+                        VStack(alignment: .leading, spacing: 6.0) {
+                            Toggle("Settings.MultipleAlbumSelection", isOn: $multipleAlbumSelection)
+                            Toggle("Settings.NoAlbumSelection", isOn: $noAlbumSelection)
+                        }
                     }
                 }
-                .formStyle(.grouped)
+                .formStyle(.columns)
+                .fixedSize()
+                .padding(24.0)
+                .frame(width: 480.0)
             }
             Tab("About.Title", systemImage: "info.circle") {
                 VStack(alignment: .center, spacing: 8.0) {
@@ -137,11 +135,10 @@ struct MacOnboardingView: View {
                         Text("katagaki/Bromides")
                     }
                 }
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-                .padding()
+                .padding(24.0)
+                .frame(width: 480.0)
             }
         }
-        .tabViewStyle(.sidebarAdaptable)
         .onChange(of: saveRecentAlbums) { oldValue, newValue in
             if oldValue && !newValue {
                 recentAlbumsData = Data()
